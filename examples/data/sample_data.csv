@@ -1,0 +1,9 @@
+order_id,customer_name,product_name,quantity,unit_price,discount,total
+ORD-001,Acme Corporation,Enterprise Widget Pro,5,499.99,0.10,2249.96
+ORD-002,Acme Corporation,Basic Connector,20,9.99,0.00,199.80
+ORD-003,Globex Industries,Premium Gadget,2,299.99,0.15,509.98
+ORD-004,Globex Industries,Standard Widget,10,49.99,0.05,474.91
+ORD-005,Initech LLC,Standard Widget,1,49.99,0.00,49.99
+ORD-006,Umbrella Corp,Ultra Processor,3,1499.99,0.20,3599.98
+ORD-007,Umbrella Corp,Enterprise Widget Pro,10,499.99,0.25,3749.93
+ORD-008,Acme Corporation,Premium Gadget,5,299.99,0.10,1349.96

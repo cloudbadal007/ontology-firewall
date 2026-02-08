@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns="http://example.com/sales.owl#"
+         xml:base="http://example.com/sales.owl">
+
+  <owl:Ontology rdf:about="http://example.com/sales.owl"/>
+
+  <!-- Entity Classes -->
+  <owl:Class rdf:about="#Customer"/>
+  <owl:Class rdf:about="#Product"/>
+  <owl:Class rdf:about="#Order"/>
+  <owl:Class rdf:about="#OrderItem"/>
+  <owl:Class rdf:about="#Payment"/>
+
+  <!-- Customer Properties -->
+  <owl:DatatypeProperty rdf:about="#customer_id">
+    <rdfs:domain rdf:resource="#Customer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#customer_name">
+    <rdfs:domain rdf:resource="#Customer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#email">
+    <rdfs:domain rdf:resource="#Customer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#phone">
+    <rdfs:domain rdf:resource="#Customer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#tier">
+    <rdfs:domain rdf:resource="#Customer"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#credit_limit">
+    <rdfs:domain rdf:resource="#Customer"/>
+  </owl:DatatypeProperty>
+
+  <!-- Product Properties -->
+  <owl:DatatypeProperty rdf:about="#product_id">
+    <rdfs:domain rdf:resource="#Product"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#product_name">
+    <rdfs:domain rdf:resource="#Product"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#sku">
+    <rdfs:domain rdf:resource="#Product"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#price">
+    <rdfs:domain rdf:resource="#Product"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#cost">
+    <rdfs:domain rdf:resource="#Product"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#stock">
+    <rdfs:domain rdf:resource="#Product"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#category">
+    <rdfs:domain rdf:resource="#Product"/>
+  </owl:DatatypeProperty>
+
+  <!-- Order Properties -->
+  <owl:DatatypeProperty rdf:about="#order_id">
+    <rdfs:domain rdf:resource="#Order"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#order_date">
+    <rdfs:domain rdf:resource="#Order"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#status">
+    <rdfs:domain rdf:resource="#Order"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#subtotal">
+    <rdfs:domain rdf:resource="#Order"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#tax">
+    <rdfs:domain rdf:resource="#Order"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#shipping_cost">
+    <rdfs:domain rdf:resource="#Order"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#discount_total">
+    <rdfs:domain rdf:resource="#Order"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#total">
+    <rdfs:domain rdf:resource="#Order"/>
+  </owl:DatatypeProperty>
+
+  <!-- OrderItem Properties -->
+  <owl:DatatypeProperty rdf:about="#item_id">
+    <rdfs:domain rdf:resource="#OrderItem"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#quantity">
+    <rdfs:domain rdf:resource="#OrderItem"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#unit_price">
+    <rdfs:domain rdf:resource="#OrderItem"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#discount">
+    <rdfs:domain rdf:resource="#OrderItem"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#line_total">
+    <rdfs:domain rdf:resource="#OrderItem"/>
+  </owl:DatatypeProperty>
+
+  <!-- Payment Properties -->
+  <owl:DatatypeProperty rdf:about="#payment_id">
+    <rdfs:domain rdf:resource="#Payment"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#amount">
+    <rdfs:domain rdf:resource="#Payment"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#method">
+    <rdfs:domain rdf:resource="#Payment"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#transaction_id">
+    <rdfs:domain rdf:resource="#Payment"/>
+  </owl:DatatypeProperty>
+
+  <!-- Relationships -->
+  <owl:ObjectProperty rdf:about="#has_customer">
+    <rdfs:domain rdf:resource="#Order"/>
+    <rdfs:range rdf:resource="#Customer"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#has_items">
+    <rdfs:domain rdf:resource="#Order"/>
+    <rdfs:range rdf:resource="#OrderItem"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#has_product">
+    <rdfs:domain rdf:resource="#OrderItem"/>
+    <rdfs:range rdf:resource="#Product"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#has_payment">
+    <rdfs:domain rdf:resource="#Order"/>
+    <rdfs:range rdf:resource="#Payment"/>
+  </owl:ObjectProperty>
+
+</rdf:RDF>

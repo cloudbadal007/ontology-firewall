@@ -1,0 +1,130 @@
+# Business Rules Configuration
+# Used by the ontology firewall to validate AI agent actions
+
+version: "1.0"
+domain: "sales"
+
+entities:
+  Order:
+    rules:
+      - field: quantity
+        type: positive
+        severity: error
+        message: "Order quantity must be greater than 0"
+
+      - field: discount
+        type: percentage
+        severity: error
+        message: "Discount must be between 0% and 100%"
+
+      - field: discount
+        type: range
+        parameters:
+          min: 0.0
+          max: 0.5
+        severity: warning
+        message: "Discount above 50% requires manager approval"
+
+      - field: total
+        type: non_negative
+        severity: error
+        message: "Order total cannot be negative"
+
+      - field: status
+        type: one_of
+        parameters:
+          values: ["pending", "confirmed", "shipped", "delivered", "cancelled"]
+        severity: error
+        message: "Invalid order status"
+
+  Product:
+    rules:
+      - field: price
+        type: non_negative
+        severity: error
+        message: "Product price cannot be negative"
+
+      - field: stock
+        type: non_negative
+        severity: error
+        message: "Stock count cannot be negative"
+
+      - field: name
+        type: not_empty
+        severity: error
+        message: "Product name is required"
+
+      - field: sku
+        type: pattern
+        parameters:
+          regex: "^[A-Z]{2,4}-\\d{3,5}$"
+        severity: error
+        message: "SKU must follow format: ABC-123"
+
+  Customer:
+    rules:
+      - field: name
+        type: not_empty
+        severity: error
+        message: "Customer name is required"
+
+      - field: email
+        type: pattern
+        parameters:
+          regex: "^[^@]+@[^@]+\\.[^@]+$"
+        severity: error
+        message: "Invalid email format"
+
+      - field: tier
+        type: one_of
+        parameters:
+          values: ["standard", "premium", "enterprise"]
+        severity: error
+        message: "Invalid customer tier"
+
+      - field: credit_limit
+        type: range
+        parameters:
+          min: 0
+          max: 1000000
+        severity: error
+        message: "Credit limit must be between $0 and $1,000,000"
+
+  Payment:
+    rules:
+      - field: amount
+        type: positive
+        severity: error
+        message: "Payment amount must be positive"
+
+      - field: method
+        type: one_of
+        parameters:
+          values: ["credit_card", "debit_card", "bank_transfer", "paypal"]
+        severity: error
+        message: "Invalid payment method"
+
+      - field: amount
+        type: range
+        parameters:
+          min: 0.01
+          max: 100000
+        severity: warning
+        message: "Payments over $100,000 require additional verification"
+
+# Cross-entity rules (for documentation; implemented in code)
+cross_entity_rules:
+  - name: "order_total_matches_items"
+    description: "Order total must equal sum of order items"
+    entities: ["Order", "OrderItem"]
+    severity: error
+
+  - name: "payment_matches_order"
+    description: "Total payments must equal order total"
+    entities: ["Payment", "Order"]
+    severity: error
+
+  - name: "stock_sufficient"
+    description: "Product stock must be >= order quantity"
+    entities: ["Product", "Order"]
+    severity: error

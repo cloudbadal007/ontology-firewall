@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns="http://example.com/finance.owl#"
+         xml:base="http://example.com/finance.owl">
+
+  <owl:Ontology rdf:about="http://example.com/finance.owl"/>
+
+  <!-- Entity Classes -->
+  <owl:Class rdf:about="#Account"/>
+  <owl:Class rdf:about="#Transaction"/>
+  <owl:Class rdf:about="#Budget"/>
+  <owl:Class rdf:about="#Report"/>
+
+  <!-- Account Properties -->
+  <owl:DatatypeProperty rdf:about="#account_id">
+    <rdfs:domain rdf:resource="#Account"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#account_name">
+    <rdfs:domain rdf:resource="#Account"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#account_type">
+    <rdfs:domain rdf:resource="#Account"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#balance">
+    <rdfs:domain rdf:resource="#Account"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#currency">
+    <rdfs:domain rdf:resource="#Account"/>
+  </owl:DatatypeProperty>
+
+  <!-- Transaction Properties -->
+  <owl:DatatypeProperty rdf:about="#transaction_id">
+    <rdfs:domain rdf:resource="#Transaction"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#amount">
+    <rdfs:domain rdf:resource="#Transaction"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#transaction_type">
+    <rdfs:domain rdf:resource="#Transaction"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#date">
+    <rdfs:domain rdf:resource="#Transaction"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#description">
+    <rdfs:domain rdf:resource="#Transaction"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#status">
+    <rdfs:domain rdf:resource="#Transaction"/>
+  </owl:DatatypeProperty>
+
+  <!-- Budget Properties -->
+  <owl:DatatypeProperty rdf:about="#budget_id">
+    <rdfs:domain rdf:resource="#Budget"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#budget_name">
+    <rdfs:domain rdf:resource="#Budget"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#budget_amount">
+    <rdfs:domain rdf:resource="#Budget"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#period">
+    <rdfs:domain rdf:resource="#Budget"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#spent">
+    <rdfs:domain rdf:resource="#Budget"/>
+  </owl:DatatypeProperty>
+
+  <!-- Report Properties -->
+  <owl:DatatypeProperty rdf:about="#report_id">
+    <rdfs:domain rdf:resource="#Report"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#report_name">
+    <rdfs:domain rdf:resource="#Report"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#report_type">
+    <rdfs:domain rdf:resource="#Report"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#period_start">
+    <rdfs:domain rdf:resource="#Report"/>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#period_end">
+    <rdfs:domain rdf:resource="#Report"/>
+  </owl:DatatypeProperty>
+
+  <!-- Relationships -->
+  <owl:ObjectProperty rdf:about="#has_transactions">
+    <rdfs:domain rdf:resource="#Account"/>
+    <rdfs:range rdf:resource="#Transaction"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#has_budget">
+    <rdfs:domain rdf:resource="#Account"/>
+    <rdfs:range rdf:resource="#Budget"/>
+  </owl:ObjectProperty>
+
+</rdf:RDF>

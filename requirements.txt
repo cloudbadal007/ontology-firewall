@@ -1,0 +1,14 @@
+# Core dependencies
+owlready2>=0.46
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+sqlalchemy>=2.0.36
+httpx>=0.28.0
+python-dotenv>=1.0.1
+pyyaml>=6.0.2
+click>=8.1.8
+
+# LLM Integration (optional - install as needed)
+# openai>=1.60.0
+# anthropic>=0.43.0

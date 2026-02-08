@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns="http://test.com/test_ontology.owl#"
+         xml:base="http://test.com/test_ontology.owl">
+
+  <owl:Ontology rdf:about="http://test.com/test_ontology.owl"/>
+
+  <!-- Classes -->
+  <owl:Class rdf:about="#Order"/>
+  <owl:Class rdf:about="#Customer"/>
+  <owl:Class rdf:about="#Product"/>
+
+  <!-- Data Properties -->
+  <owl:DatatypeProperty rdf:about="#quantity">
+    <rdfs:domain rdf:resource="#Order"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="#price">
+    <rdfs:domain rdf:resource="#Order"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="#discount">
+    <rdfs:domain rdf:resource="#Order"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="#customer_id">
+    <rdfs:domain rdf:resource="#Customer"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="#name">
+    <rdfs:domain rdf:resource="#Customer"/>
+  </owl:DatatypeProperty>
+
+  <!-- Object Properties -->
+  <owl:ObjectProperty rdf:about="#has_customer">
+    <rdfs:domain rdf:resource="#Order"/>
+    <rdfs:range rdf:resource="#Customer"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#has_product">
+    <rdfs:domain rdf:resource="#Order"/>
+    <rdfs:range rdf:resource="#Product"/>
+  </owl:ObjectProperty>
+
+</rdf:RDF>
